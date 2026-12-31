@@ -104,7 +104,7 @@ function renderRegs() {
   function rows() {
     const list = visible();
     count.textContent = `${arDigits(list.length)} من ${arDigits(regs.length)} طلب`;
-    title.textContent = "قائمة طلبات محور البرمجة والروبوت" + [filters.district, CATEGORIES[filters.category], TRACKS[filters.track], STATUS[filters.status]].filter(Boolean).map((t) => "، " + t).join("");
+    title.textContent = "مبدع الأنبار، قائمة طلبات محور البرمجة والروبوت" + [filters.district, CATEGORIES[filters.category], TRACKS[filters.track], STATUS[filters.status]].filter(Boolean).map((t) => "، " + t).join("");
     tbody.replaceChildren(...list.map((r) => h("tr", {},
       h("td", {}, h("button", { class: "link", onclick: () => open(r) }, codeEl(r.code))),
       h("td", {}, r.teamName && h("strong", {}, r.teamName), r.members.map((m) => h("div", {}, m.name)),
@@ -156,7 +156,7 @@ function moves(r) {
 function whatsapp(r) {
   const link = new URL("track.html", location.href);
   link.search = ""; link.hash = r.code;
-  const text = `السلام عليكم، بخصوص طلب التسجيل ${r.code} في محور البرمجة والروبوت.\nالحالة: ${STATUS[r.status]}`
+  const text = `السلام عليكم، بخصوص طلب التسجيل ${r.code} في مبدع الأنبار، محور البرمجة والروبوت.\nالحالة: ${STATUS[r.status]}`
     + (r.note ? `\n${r.note}` : "") + `\nالمتابعة: ${link.href}`;
   return `https://wa.me/964${r.phone.slice(1)}?text=${encodeURIComponent(text)}`;
 }
