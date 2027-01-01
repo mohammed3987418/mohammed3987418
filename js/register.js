@@ -27,7 +27,7 @@ function memberBox() {
   const field = (key, label, control, hint) => h("div", { class: "field", "data-key": key },
     h("label", {}, label), control, hint && h("p", { class: "hint" }, hint));
   const box = h("div", { class: "member" },
-    h("header", {}, h("h3", {}), h("button", { type: "button", class: "btn danger small", onclick: () => { box.remove(); refresh(); } }, "حذف")),
+    h("header", {}, h("h3", {}), h("button", { type: "button", class: "btn danger small", onclick: () => { box.remove(); refresh(); progress(); } }, "حذف")),
     h("div", { class: "grid" },
       field("name", "الاسم الرباعي", h("input", { maxLength: 100 })),
       field("birthDate", "تاريخ الميلاد", h("input", { type: "date" })),
@@ -161,19 +161,34 @@ form.addEventListener("input", (e) => {
   clearError(e.target);
   if (e.target.id === "declared") $("#err-declared").hidden = true;
 });
-form.addEventListener("change", refresh);
-$("#addMember").addEventListener("click", () => { $("#members").append(memberBox()); refresh(); ctl(boxes().at(-1), "name").focus(); });
+form.addEventListener("change", () => { refresh(); progress(); });
+$("#addMember").addEventListener("click", () => { $("#members").append(memberBox()); refresh(); progress(); ctl(boxes().at(-1), "name").focus(); });
 addEventListener("beforeunload", (e) => { if (dirty) e.preventDefault(); });
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  if (button.disabled) return;
-  const data = collect(), errors = validate(data);
+function problems(data) {
+  const errors = validate(data);
   boxes().forEach((box, i) => {
     if (!ctl(box, "id").files.length) errors.push([`m${i}.id`, data.category === "graduate" ? "أرفق وثيقة التخرج." : "أرفق إثبات القيد."]);
     if (isMinor(data.members[i].birthDate) && !ctl(box, "consent").files.length) errors.push([`m${i}.consent`, "أرفق موافقة ولي الأمر."]);
   });
   if (!$("#declared").checked) errors.push(["declared", "يلزم الإقرار لإرسال الطلب."]);
+  return errors;
+}
+
+// شريط الأقسام: تكتمل علامة القسم عندما لا يبقى فيه حقل ناقص
+function progress() {
+  const bad = new Set(problems(collect()).map(([f]) => $("#" + CSS.escape(f === "members" ? "addMember" : f))?.closest("fieldset")));
+  $("#rail").replaceChildren(...$$("fieldset", form).filter((f) => !f.hidden).map((f, i) => {
+    f.id ||= "part" + i;
+    const done = !bad.has(f);
+    return h("li", { class: done ? "done" : "" }, h("a", { href: "#" + f.id }, $("legend", f).textContent, done && h("span", { class: "sr" }, " (مكتمل)")));
+  }));
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (button.disabled) return;
+  const data = collect(), errors = problems(data);
   showErrors(errors);
   if (errors.length) return notice(result, "الطلب لم يُرسل. صحّح الحقول المؤشرة بالأحمر ثم أعد الإرسال.");
   button.disabled = true;
@@ -190,7 +205,10 @@ form.addEventListener("submit", async (e) => {
 if (!configured) notice($("#top"), NOT_CONFIGURED);
 else {
   $("#members").append(memberBox());
+  const wanted = new URLSearchParams(location.search).get("track");
+  if (Object.hasOwn(TRACKS, wanted)) $("#track").value = wanted;
   refresh();
+  progress();
   registrationState().then((s) => { notice($("#top"), s.text, s.open ? "info" : "warn"); form.hidden = !s.open; })
     .catch((err) => notice($("#top"), explain(err)));
 }

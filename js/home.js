@@ -14,4 +14,4 @@ export async function registrationState() {
 }
 
 const el = $("#state");
-if (el && configured) registrationState().then((s) => { el.textContent = s.text; }).catch(() => {});
+if (el && configured) registrationState().then((s) => { el.textContent = s.text; el.classList.toggle("open", s.open); }).catch(() => {});
