@@ -27,7 +27,7 @@ export function card(code, rows) {
   url.search = "";
   url.hash = code;
   return h("div", { class: "card" },
-    h("div", { class: "top" }, "مبدع الأنبار، محور البرمجة والروبوت"),
+    h("div", { class: "top" }, h("img", { src: "assets/anbar-logo.webp", width: 56, height: 56, alt: "شعار محافظة الأنبار" }), "مبدع الأنبار، محور البرمجة والروبوت"),
     h("dl", {}, h("dt", {}, "رقم الطلب"), h("dd", {}, codeEl(code)),
       rows.filter(([, v]) => v).map(([k, v]) => [h("dt", {}, k), h("dd", {}, v)])),
     qrSvg(url.href));

@@ -24,7 +24,10 @@ bdi.code{font-family:ui-monospace,Consolas,monospace;font-weight:700;letter-spac
 .band{background:var(--teal);color:#fff;position:relative;overflow:hidden}
 .band h1{color:#fff}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.5rem;padding-block:1.1rem;position:relative;z-index:2}
-.bar .brand{font:700 1.15rem/1.5 Alexandria,Tahoma,sans-serif;color:#fff;text-decoration:none;margin-inline-end:auto}
+.bar .brand{font:700 1.15rem/1.5 Alexandria,Tahoma,sans-serif;color:#fff;text-decoration:none;margin-inline-end:auto;display:flex;align-items:center;gap:.8rem}
+.brand img,.card .top img{background:#fff;border-radius:12px;padding:3px;flex:none}
+.org{display:flex;align-items:center;gap:.9rem}
+.soft .org img{mix-blend-mode:multiply}
 .bar nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
 .bar nav a{color:#fff;text-decoration:none;padding:.35rem 0;border-bottom:2px solid transparent}
 .bar nav a:hover,.bar nav a[aria-current]{border-color:var(--amber)}
@@ -107,7 +110,7 @@ section>h2,.wrap>h2{margin-bottom:1rem}
 .box{background:var(--mint);border-radius:8px;padding:1.1rem 1.35rem;margin-top:1.75rem}
 .box p{margin:0 0 .35rem;max-width:none}
 footer{border-top:1px solid var(--line);color:var(--soft);padding-block:1.25rem 2rem;font-size:.95rem}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem}
+footer .wrap{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem}
 
 /* تنبيهات */
 .notice{padding:.85rem 1.1rem;border-radius:8px;margin:1.25rem 0;background:var(--mint);white-space:pre-line}
@@ -156,7 +159,7 @@ input[type=file]{padding:.5rem;border-style:dashed;background:#f7fbfa}
 
 /* النجاح والبطاقة */
 .card{background:#fff;border:2px solid var(--navy);border-radius:16px;overflow:hidden;margin-block:1.5rem;display:grid;grid-template-columns:1fr 11rem;align-items:center}
-.card .top{grid-column:1/-1;background:var(--teal);color:#fff;padding:.7rem 1.25rem;font-weight:600}
+.card .top{grid-column:1/-1;background:var(--teal);color:#fff;padding:.7rem 1.25rem;font-weight:600;display:flex;align-items:center;gap:.8rem}
 .card dl{padding:1.1rem 1.25rem;margin:0}
 .card dt{color:var(--soft);font-size:.92rem}
 .card dd{margin:0 0 .55rem;font-weight:600;overflow-wrap:anywhere}
